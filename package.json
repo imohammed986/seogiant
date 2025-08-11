@@ -1,0 +1,28 @@
+{
+  "name": "seogiant-starter",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "postinstall": "prisma generate || true"
+  },
+  "dependencies": {
+    "next": "14.2.5",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "typescript": "5.6.2",
+    "autoprefixer": "10.4.20",
+    "postcss": "8.4.47",
+    "tailwindcss": "3.4.9",
+    "clsx": "2.1.1",
+    "@prisma/client": "5.18.0"
+  },
+  "devDependencies": {
+    "eslint": "9.9.0",
+    "eslint-config-next": "14.2.5",
+    "prisma": "5.18.0"
+  }
+}

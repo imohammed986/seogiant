@@ -1,0 +1,49 @@
+// Prisma schema for core entities (minimal starter)
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  createdAt DateTime @default(now())
+  memberships Membership[]
+}
+
+model Workspace {
+  id        String   @id @default(cuid())
+  name      String
+  createdAt DateTime @default(now())
+  memberships Membership[]
+  sites      Site[]
+}
+
+model Membership {
+  id           String    @id @default(cuid())
+  role         String
+  userId       String
+  workspaceId  String
+  user         User      @relation(fields: [userId], references: [id])
+  workspace    Workspace @relation(fields: [workspaceId], references: [id])
+}
+
+model Site {
+  id           String   @id @default(cuid())
+  domain       String
+  workspaceId  String
+  workspace    Workspace @relation(fields: [workspaceId], references: [id])
+  projects     Project[]
+}
+
+model Project {
+  id     String @id @default(cuid())
+  name   String
+  siteId String
+  site   Site   @relation(fields: [siteId], references: [id])
+}
